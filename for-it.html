@@ -95,6 +95,21 @@
           links in it, so it's offered only behind "Other ways", with a note to check with you first.
         </p>
 
+        <h2 id="policy">Policy templates</h2>
+        <p>
+          From Meetbell 1.1.3 you can set its defaults for everyone: the weather, the version check, the screen-share
+          choice and more. The same files ship inside the app, in its <code>resources\policy</code> folder.
+        </p>
+        <ul>
+          <li>Windows Group Policy and Intune (Import ADMX): <a href="policy/Meetbell.admx" download>Meetbell.admx</a> and
+            <a href="policy/en-US/Meetbell.adml" download>en-US/Meetbell.adml</a>. Copy the first to
+            <code>%SystemRoot%\PolicyDefinitions</code> and the second to its <code>en-US</code> folder.</li>
+          <li>Mac (Jamf, Intune, Kandji, Mosyle): <a href="policy/mac/Meetbell.mobileconfig" download>Meetbell.mobileconfig</a>,
+            a sample configuration profile for <code>com.meetbell.app</code>. Change its two identifiers and your
+            organization's name before you upload it.</li>
+        </ul>
+        <p>Meetbell only reads these settings and never writes to them. Settings an organization sets show "Set by your organization".</p>
+
         <h2>Contact</h2>
         <p>Abhishek Johri, <a href="mailto:elyxaj@gmail.com">elyxaj@gmail.com</a></p>
       </main>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Meetbell's managed defaults for Group Policy and Intune (docs/IT.md). Copy this file to
+     %SystemRoot%\PolicyDefinitions (or the domain's Central Store) and en-US\Meetbell.adml to its en-US folder.
+     Every policy writes one value under HKLM\SOFTWARE\Policies\Meetbell; Meetbell reads that key only (app/backend/logic/policy.js
+     lists the same names, types and values) and never writes to it. -->
+<policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <policyNamespaces>
+    <target prefix="meetbell" namespace="Meetbell.Policies.Meetbell" />
+  </policyNamespaces>
+  <resources minRequiredRevision="1.0" />
+  <supportedOn>
+    <definitions>
+      <definition name="SUPPORTED_Meetbell_1_1_3" displayName="$(string.SUPPORTED_Meetbell_1_1_3)" />
+    </definitions>
+  </supportedOn>
+  <categories>
+    <category name="Meetbell" displayName="$(string.Meetbell)" />
+  </categories>
+  <policies>
+    <policy name="MicrosoftClientId" class="Machine" displayName="$(string.MicrosoftClientId)" explainText="$(string.MicrosoftClientId_Help)" presentation="$(presentation.MicrosoftClientId)" key="SOFTWARE\Policies\Meetbell">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <elements>
+        <text id="MicrosoftClientId_Text" valueName="MicrosoftClientId" required="true" maxLength="36" />
+      </elements>
+    </policy>
+    <policy name="MicrosoftTenant" class="Machine" displayName="$(string.MicrosoftTenant)" explainText="$(string.MicrosoftTenant_Help)" presentation="$(presentation.MicrosoftTenant)" key="SOFTWARE\Policies\Meetbell">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <elements>
+        <text id="MicrosoftTenant_Text" valueName="MicrosoftTenant" required="true" maxLength="253" />
+      </elements>
+    </policy>
+    <policy name="Sources" class="Machine" displayName="$(string.Sources)" explainText="$(string.Sources_Help)" presentation="$(presentation.Sources)" key="SOFTWARE\Policies\Meetbell">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <elements>
+        <text id="Sources_Text" valueName="Sources" required="true" maxLength="200" />
+      </elements>
+    </policy>
+    <policy name="HideFromScreenShare" class="Machine" displayName="$(string.HideFromScreenShare)" explainText="$(string.HideFromScreenShare_Help)" presentation="$(presentation.HideFromScreenShare)" key="SOFTWARE\Policies\Meetbell">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <elements>
+        <enum id="HideFromScreenShare_Enum" valueName="HideFromScreenShare" required="true">
+          <item displayName="$(string.HideFromScreenShare_auto)">
+            <value>
+              <string>auto</string>
+            </value>
+          </item>
+          <item displayName="$(string.HideFromScreenShare_always)">
+            <value>
+              <string>always</string>
+            </value>
+          </item>
+          <item displayName="$(string.HideFromScreenShare_private)">
+            <value>
+              <string>private</string>
+            </value>
+          </item>
+          <item displayName="$(string.HideFromScreenShare_never)">
+            <value>
+              <string>never</string>
+            </value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+    <policy name="Widget" class="Machine" displayName="$(string.Widget)" explainText="$(string.Widget_Help)" key="SOFTWARE\Policies\Meetbell" valueName="Widget">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="Weather" class="Machine" displayName="$(string.Weather)" explainText="$(string.Weather_Help)" key="SOFTWARE\Policies\Meetbell" valueName="Weather">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="CheckUpdates" class="Machine" displayName="$(string.CheckUpdates)" explainText="$(string.CheckUpdates_Help)" key="SOFTWARE\Policies\Meetbell" valueName="CheckUpdates">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="StartWithWindows" class="Machine" displayName="$(string.StartWithWindows)" explainText="$(string.StartWithWindows_Help)" key="SOFTWARE\Policies\Meetbell" valueName="StartWithWindows">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="FeedbackLink" class="Machine" displayName="$(string.FeedbackLink)" explainText="$(string.FeedbackLink_Help)" key="SOFTWARE\Policies\Meetbell" valueName="FeedbackLink">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+  </policies>
+</policyDefinitions>

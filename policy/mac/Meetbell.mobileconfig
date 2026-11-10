@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Meetbell for IT: a sample configuration profile for Macs (Jamf Pro, Jamf School, Kandji, Mosyle, Intune for macOS,
+  Workspace ONE, or `profiles install`). Edit the values, remove the keys you do not want to pin, change the two
+  PayloadUUIDs (uuidgen) and PayloadOrganization, then upload it or import it as a custom profile.
+
+  Meetbell reads these keys from its own preferences domain, com.meetbell.app (the Developer ID build and the Mac App
+  Store build share it), through NSUserDefaults: managed values show up there first, inside the App Store sandbox too.
+  It only reads them and never writes them. A key you leave out pins nothing; a value of the wrong type or one the
+  setting cannot take is ignored. The names and meanings are the Windows policies' (docs/IT.md); key names are
+  case-sensitive here. Check on a Mac:  defaults read com.meetbell.app   (managed values are listed with the rest;
+  `profiles show -type configuration` lists the profile itself). A changed profile applies when Meetbell next starts or
+  its Settings window opens.
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+  <key>PayloadIdentifier</key>
+  <string>com.meetbell.app.policy</string>
+  <key>PayloadUUID</key>
+  <string>6F1B7A52-3C0E-4C55-9B3E-2A5D8E41C7A0</string>
+  <key>PayloadDisplayName</key>
+  <string>Meetbell settings</string>
+  <key>PayloadDescription</key>
+  <string>Settings your organization sets for Meetbell. Users see them as "Set by your organization".</string>
+  <key>PayloadOrganization</key>
+  <string>Your organization</string>
+  <key>PayloadScope</key>
+  <string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <!-- A Custom Settings (application preferences) payload: its PayloadType is the app's bundle id. -->
+      <key>PayloadType</key>
+      <string>com.meetbell.app</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadIdentifier</key>
+      <string>com.meetbell.app.policy.settings</string>
+      <key>PayloadUUID</key>
+      <string>B2D94E18-7A6F-4E0B-8D13-5C9F0A3E6B21</string>
+      <key>PayloadDisplayName</key>
+      <string>Meetbell preferences</string>
+
+      <!-- MicrosoftClientId (string, a GUID): sign in with your organization's own Entra app registration
+           (delegated Calendars.Read and the OpenID scopes; redirect URI http://localhost, Mobile and desktop). -->
+      <key>MicrosoftClientId</key>
+      <string>00000000-0000-0000-0000-000000000000</string>
+
+      <!-- MicrosoftTenant (string): limits Microsoft sign-in to your organization: a tenant ID, one of your
+           domains, or "organizations". Personal Microsoft domains are ignored. -->
+      <key>MicrosoftTenant</key>
+      <string>contoso.com</string>
+
+      <!-- Sources (string, comma-separated, or an array of strings): the ways in the Calendars window offers; the
+           others are hidden and refused. One or more of: mac, microsoft, google, icloud, outlook, caldav, link.
+           Calendars connected before stay connected. -->
+      <key>Sources</key>
+      <array>
+        <string>mac</string>
+        <string>microsoft</string>
+        <string>link</string>
+      </array>
+
+      <!-- HideFromScreenShare (string): the planes in screen shares. auto = hidden during calls and presentations
+           (the default), always = always hidden, private = shown with a card that names no meeting, never = shown. -->
+      <key>HideFromScreenShare</key>
+      <string>private</string>
+
+      <!-- Widget (boolean): the desktop widget. true = on and cannot be hidden, false = off. -->
+      <key>Widget</key>
+      <true/>
+
+      <!-- Weather (boolean): the widget's weather. false = off, and no weather requests are made. -->
+      <key>Weather</key>
+      <false/>
+
+      <!-- CheckUpdates (boolean): the daily version check of copies downloaded from the website. The Mac App Store
+           copy never checks (the store updates it). -->
+      <key>CheckUpdates</key>
+      <false/>
+
+      <!-- StartWithWindows (boolean): on a Mac this is "open at login" (a Developer ID copy only; the Mac App Store
+           copy cannot set it for the user). The name is the Windows policy's, so one table fits both. -->
+      <key>StartWithWindows</key>
+      <true/>
+
+      <!-- FeedbackLink (boolean): the landing report's "Tell me what to improve" e-mail link. false = hidden. -->
+      <key>FeedbackLink</key>
+      <false/>
+    </dict>
+  </array>
+</dict>
+</plist>

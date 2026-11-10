@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>Meetbell</displayName>
+  <description>Managed defaults for Meetbell, the meeting reminder that flies a plane across the screen.</description>
+  <resources>
+    <stringTable>
+      <string id="Meetbell">Meetbell</string>
+      <string id="SUPPORTED_Meetbell_1_1_3">Meetbell 1.1.3 and later (Windows)</string>
+      <string id="MicrosoftClientId">Microsoft sign-in: your organization's app registration</string>
+      <string id="MicrosoftClientId_Help">Signs people in to Microsoft 365 with your organization's own Microsoft Entra app registration instead of Meetbell's.
+
+Enter the Application (client) ID, for example 0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9. Give the registration the delegated permissions openid, profile, email, offline_access and Calendars.Read (read only), and the redirect URI http://localhost (Mobile and desktop applications).
+
+Enabled: Meetbell uses this client ID, and the Calendars window can't replace it.
+Disabled or Not configured: Meetbell uses its own client ID, or one the user entered.
+
+A value that isn't a client ID (a GUID) is ignored.</string>
+      <string id="MicrosoftTenant">Microsoft sign-in: limit to your organization</string>
+      <string id="MicrosoftTenant_Help">Limits Microsoft sign-in to one organization.
+
+Enter your tenant ID (a GUID) or one of your organization's domains, for example contoso.com, or "organizations" for any work or school account. Personal Microsoft domains (outlook.com, hotmail.com, live.com) are ignored.
+
+Enabled: only accounts of that organization can sign in.
+Disabled or Not configured: work, school and personal Microsoft accounts.</string>
+      <string id="Sources">Calendars: the ways to connect a calendar</string>
+      <string id="Sources_Help">Chooses which ways in the Calendars window offers. Enter one or more of these, separated by commas:
+
+microsoft: Microsoft 365 or Outlook.com sign-in
+outlook: classic Outlook on this PC (read through Outlook itself)
+google: Google sign-in
+icloud: iCloud with an app password
+caldav: other CalDAV calendars (Fastmail, Yahoo, Zoho, Nextcloud...)
+link: a published calendar link (.ics)
+mac: the Mac's own calendars (Mac only)
+
+For example: microsoft, outlook
+
+Enabled: the others are hidden, and Meetbell refuses to add them. Calendars a user connected before stay connected (remove them from Meetbell's Calendars window if needed).
+Disabled or Not configured: every way in.
+
+A list with no known way in is ignored.</string>
+      <string id="HideFromScreenShare">Planes in screen shares</string>
+      <string id="HideFromScreenShare_Help">Chooses what people watching a screen share see of Meetbell's reminder planes. Settings shows this choice as set by your organization.
+
+During calls and presentations: the planes are kept out of screen shares, recordings and screenshots while a call, a presentation or a full-screen app is on (the default).
+Always: the planes are always kept out of screen shares, recordings and screenshots.
+Show the plane, hide the meeting: at those same moments the plane shows, but its card says only "Meeting", the app and the time: no meeting title, room or names.
+Never: the planes and their cards show in screen shares.
+
+Disabled or Not configured: the user's own choice.</string>
+      <string id="HideFromScreenShare_auto">During calls and presentations</string>
+      <string id="HideFromScreenShare_always">Always</string>
+      <string id="HideFromScreenShare_private">Show the plane, hide the meeting</string>
+      <string id="HideFromScreenShare_never">Never</string>
+      <string id="Widget">Desktop widget</string>
+      <string id="Widget_Help">Shows or hides the desktop widget (the next meeting, the weather and the computer's gauges).
+
+Enabled: the widget shows, and can't be hidden.
+Disabled: the widget is off, and can't be turned on.
+Not configured: the user's own choice.</string>
+      <string id="Weather">Weather in the widget</string>
+      <string id="Weather_Help">Turns the widget's weather and air quality on or off. The weather comes from Open-Meteo, which gets the city the user searched for, then only its position (and, like any website, the computer's internet address).
+
+Enabled: weather on (the user still chooses the city).
+Disabled: no weather requests at all.
+Not configured: the user's own choice.</string>
+      <string id="CheckUpdates">Daily version check</string>
+      <string id="CheckUpdates_Help">Copies downloaded from Meetbell's website ask it once a day for the latest version number (nothing about the user is sent) and say when there is a newer one. Microsoft Store copies are updated by the Store and never ask.
+
+Enabled: the check is on.
+Disabled: no version check; deploy updates yourself.
+Not configured: the user's own choice (on by default).</string>
+      <string id="StartWithWindows">Start with Windows</string>
+      <string id="StartWithWindows_Help">Starts Meetbell when the user signs in to Windows (the per-user login item; the portable exe is never registered).
+
+Enabled: Meetbell starts with Windows.
+Disabled: it doesn't, and Settings can't turn it on.
+Not configured: the user's own choice (on by default for installed copies).
+
+The Microsoft Store copy starts through Windows' own startup task: manage it in Settings, Apps, Startup.</string>
+      <string id="FeedbackLink">Feedback link in the landing report</string>
+      <string id="FeedbackLink_Help">The evening landing report offers "Tell me what to improve", a draft e-mail to Meetbell's developer with only the version in its subject.
+
+Enabled or Not configured: the link shows.
+Disabled: the link is hidden.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="MicrosoftClientId">
+        <textBox refId="MicrosoftClientId_Text">
+          <label>Application (client) ID:</label>
+        </textBox>
+      </presentation>
+      <presentation id="MicrosoftTenant">
+        <textBox refId="MicrosoftTenant_Text">
+          <label>Tenant ID or domain:</label>
+        </textBox>
+      </presentation>
+      <presentation id="Sources">
+        <textBox refId="Sources_Text">
+          <label>Ways in (comma-separated):</label>
+          <defaultValue>microsoft, outlook</defaultValue>
+        </textBox>
+      </presentation>
+      <presentation id="HideFromScreenShare">
+        <dropdownList refId="HideFromScreenShare_Enum" noSort="true" defaultItem="0">Screen shares:</dropdownList>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

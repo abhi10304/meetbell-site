@@ -48,6 +48,13 @@ Show the plane, hide the meeting: at those same moments the plane shows, but its
 Never: the planes and their cards show in screen shares.
 
 Disabled or Not configured: the user's own choice.</string>
+      <string id="NeverMiss">Never miss a meeting</string>
+      <string id="NeverMiss_Help">Chooses which meetings' last reminder dims the screen and shows one big card (Enter joins, S snoozes, Esc closes it). Never while the user presents, shares the screen, uses a full-screen app, is on a call, in focus time or in Do not disturb. Off: the planes alone, as before. Settings shows this choice as set by your organization. Meetbell 1.2.0 and later; earlier versions ignore it.
+
+Not configured: each user chooses (off by default).</string>
+      <string id="NeverMiss_off">Off</string>
+      <string id="NeverMiss_vip">VIP meetings</string>
+      <string id="NeverMiss_all">Every meeting</string>
       <string id="HideFromScreenShare_auto">During calls and presentations</string>
       <string id="HideFromScreenShare_always">Always</string>
       <string id="HideFromScreenShare_private">Show the plane, hide the meeting</string>
@@ -83,6 +90,26 @@ The Microsoft Store copy starts through Windows' own startup task: manage it in 
 
 Enabled or Not configured: the link shows.
 Disabled: the link is hidden.</string>
+      <string id="MeetingSites">Joining: your organization's own meeting sites</string>
+      <string id="MeetingSites_Help">The sites of your organization's own video meetings (a self-hosted Jitsi, BigBlueButton or Nextcloud Talk server). A link to one of them, or to a part of it, in an invite gets the card's Join button, as a Zoom or Teams link does, and the site's name on the plane.
+
+Enter the host names, comma-separated, for example meet.contoso.com, video.contoso.com (up to 50). Every one must be a site's name (a link counts as its site; an IP address or a user name doesn't), or the policy is ignored.
+
+Enabled: these sites, and users can't change the list (Settings, Joining, My meeting sites).
+Disabled or Not configured: the sites each user adds.</string>
+      <string id="SiteLinks">Joining: "Open link" for a meeting room that is a link to another site</string>
+      <string id="SiteLinks_Help">When a meeting has no join link Meetbell knows but its room (Location) is a link to a site it doesn't know, the card can offer "Open link" with that site's name (never "Join"), and "Always open links from" that site. Anyone who sends an invite chooses its room.
+
+Enabled: offered, and users can't turn it off.
+Disabled: never offered, and users can't turn it on; sites added from a card no longer count.
+Not configured: each user's own choice (off by default).</string>
+      <string id="CallIgnore">Calls: apps whose microphone or camera is not a call</string>
+      <string id="CallIgnore_Help">Meetbell counts you as on a call while another app uses the microphone or camera, and then sends small, quiet planes. An app that keeps the microphone open all day (voice access, a dictation or wake-word tool, a noise filter, a recorder, a virtual camera) would keep every plane small. List those apps here and their microphone or camera never counts as a call (Meetbell 1.1.4 and later).
+
+Enter the apps' names as Meetbell shows them in Settings, Reminders: a program's file name (VoiceAccess.exe), a Store app's package name without its publisher ID (Microsoft.WindowsSoundRecorder), separated by commas or semicolons (up to 20). A path, or anything else that isn't an app's name, makes the policy ignored.
+
+Enabled: these apps, and users can't change the list (Settings, Reminders, "Not a call: ignore this app").
+Disabled or Not configured: the apps each user ignores.</string>
     </stringTable>
     <presentationTable>
       <presentation id="MicrosoftClientId">
@@ -101,8 +128,21 @@ Disabled: the link is hidden.</string>
           <defaultValue>microsoft, outlook</defaultValue>
         </textBox>
       </presentation>
+      <presentation id="NeverMiss">
+        <dropdownList refId="NeverMiss_Enum" noSort="true" defaultItem="0">Never miss a meeting:</dropdownList>
+      </presentation>
       <presentation id="HideFromScreenShare">
         <dropdownList refId="HideFromScreenShare_Enum" noSort="true" defaultItem="0">Screen shares:</dropdownList>
+      </presentation>
+      <presentation id="MeetingSites">
+        <textBox refId="MeetingSites_Text">
+          <label>Meeting sites (comma-separated):</label>
+        </textBox>
+      </presentation>
+      <presentation id="CallIgnore">
+        <textBox refId="CallIgnore_Text">
+          <label>Apps (comma-separated):</label>
+        </textBox>
       </presentation>
     </presentationTable>
   </resources>

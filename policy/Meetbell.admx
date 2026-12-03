@@ -66,6 +66,29 @@
         </enum>
       </elements>
     </policy>
+    <policy name="NeverMiss" class="Machine" displayName="$(string.NeverMiss)" explainText="$(string.NeverMiss_Help)" presentation="$(presentation.NeverMiss)" key="SOFTWARE\Policies\Meetbell">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <elements>
+        <enum id="NeverMiss_Enum" valueName="NeverMiss" required="true">
+          <item displayName="$(string.NeverMiss_off)">
+            <value>
+              <string>off</string>
+            </value>
+          </item>
+          <item displayName="$(string.NeverMiss_vip)">
+            <value>
+              <string>vip</string>
+            </value>
+          </item>
+          <item displayName="$(string.NeverMiss_all)">
+            <value>
+              <string>all</string>
+            </value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
     <policy name="Widget" class="Machine" displayName="$(string.Widget)" explainText="$(string.Widget_Help)" key="SOFTWARE\Policies\Meetbell" valueName="Widget">
       <parentCategory ref="Meetbell" />
       <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
@@ -115,6 +138,30 @@
       <disabledValue>
         <decimal value="0" />
       </disabledValue>
+    </policy>
+    <policy name="MeetingSites" class="Machine" displayName="$(string.MeetingSites)" explainText="$(string.MeetingSites_Help)" presentation="$(presentation.MeetingSites)" key="SOFTWARE\Policies\Meetbell">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <elements>
+        <text id="MeetingSites_Text" valueName="MeetingSites" required="true" maxLength="8192" />
+      </elements>
+    </policy>
+    <policy name="SiteLinks" class="Machine" displayName="$(string.SiteLinks)" explainText="$(string.SiteLinks_Help)" key="SOFTWARE\Policies\Meetbell" valueName="SiteLinks">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+    <policy name="CallIgnore" class="Machine" displayName="$(string.CallIgnore)" explainText="$(string.CallIgnore_Help)" presentation="$(presentation.CallIgnore)" key="SOFTWARE\Policies\Meetbell">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
+      <elements>
+        <text id="CallIgnore_Text" valueName="CallIgnore" required="true" maxLength="4096" />
+      </elements>
     </policy>
   </policies>
 </policyDefinitions>

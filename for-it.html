@@ -18,11 +18,11 @@
 
       <main class="doc">
         <h1>Meetbell for IT administrators</h1>
-        <p class="muted"><em>Last updated: 15 October 2026</em></p>
+        <p class="muted"><em>Last updated: 3 December 2026</em></p>
 
         <p>
-          Someone at your organisation asked to use <strong>Meetbell</strong>, a free desktop app for Windows (Microsoft
-          Store; a Mac version is on its way) that flies a small animated reminder across the screen before each meeting,
+          Someone at your organisation asked to use <strong>Meetbell</strong>, a free desktop app for Windows and Mac (Microsoft Store and Mac App
+          Store) that flies a small animated reminder across the screen before each meeting,
           with a button to join it. To read their calendar it signs in with Microsoft, and your tenant asks an
           administrator to approve that once. One approval covers everyone in your organisation.
         </p>
@@ -34,9 +34,9 @@
               <tr><th>Permission</th><th>Type</th><th>Why</th></tr>
             </thead>
             <tbody>
-              <tr><td>Calendars.Read (Microsoft Graph)</td><td>Delegated</td><td>Read the signed-in person's own upcoming meetings (title, time, organizer, attendees, location and join link) and the list of their calendars, to choose which ones get reminders.</td></tr>
-              <tr><td>openid, profile, email</td><td>Delegated</td><td>Sign in, and show which account is connected (its name and address, kept on that computer).</td></tr>
-              <tr><td>offline_access</td><td>Delegated</td><td>Keep the connection without asking the person to sign in again.</td></tr>
+              <tr><td data-th="Permission">Calendars.Read (Microsoft Graph)</td><td data-th="Type">Delegated</td><td data-th="Why">Read the signed-in person's own upcoming meetings (title, time, organizer, attendees, location and join link) and the list of their calendars, to choose which ones get reminders.</td></tr>
+              <tr><td data-th="Permission">openid, profile, email</td><td data-th="Type">Delegated</td><td data-th="Why">Sign in, and show which account is connected (its name and address, kept on that computer).</td></tr>
+              <tr><td data-th="Permission">offline_access</td><td data-th="Type">Delegated</td><td data-th="Why">Keep the connection without asking the person to sign in again.</td></tr>
             </tbody>
           </table>
         </div>
@@ -56,7 +56,7 @@
         <h2>How to approve</h2>
         <ol>
           <li>Open the approval link the person sent you, or
-            <a href="https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=9e4ab8f9-7769-43dc-a076-ad5f9fe0ccc5&amp;scope=openid%20profile%20email%20https%3A%2F%2Fgraph.microsoft.com%2FCalendars.Read&amp;redirect_uri=https%3A%2F%2Fabhi10304.github.io%2Fmeetbell-site%2Fapproved.html&amp;state=meetbell">this one</a>.
+            <a rel="noopener" href="https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=9e4ab8f9-7769-43dc-a076-ad5f9fe0ccc5&amp;scope=openid%20profile%20email%20https%3A%2F%2Fgraph.microsoft.com%2FCalendars.Read&amp;redirect_uri=https%3A%2F%2Fabhi10304.github.io%2Fmeetbell-site%2Fapproved.html&amp;state=meetbell">this one</a>.
           </li>
           <li>Sign in as a Global Administrator, Cloud Application Administrator or Application Administrator.</li>
           <li>Check the permissions and select <strong>Accept</strong>. The approval link asks for exactly what the app's
@@ -97,18 +97,41 @@
 
         <h2 id="policy">Policy templates</h2>
         <p>
-          From Meetbell 1.1.3 you can set its defaults for everyone: the weather, the version check, the screen-share
-          choice and more. The same files ship inside the app, in its <code>resources\policy</code> folder.
+          From Meetbell 1.1.3 you can set its defaults for everyone. Meetbell only reads these settings and never writes
+          to them; a setting you set shows "Set by your organization" in Meetbell's Settings, and the person can't change
+          it. The same files ship inside the app, in its <code>resources\policy</code> folder.
         </p>
         <ul>
-          <li>Windows Group Policy and Intune (Import ADMX): <a href="policy/Meetbell.admx" download>Meetbell.admx</a> and
+          <li><strong>Windows (Group Policy, or Intune's Import ADMX):</strong> <a href="policy/Meetbell.admx" download>Meetbell.admx</a> and
             <a href="policy/en-US/Meetbell.adml" download>en-US/Meetbell.adml</a>. Copy the first to
-            <code>%SystemRoot%\PolicyDefinitions</code> and the second to its <code>en-US</code> folder.</li>
-          <li>Mac (Jamf, Intune, Kandji, Mosyle): <a href="policy/mac/Meetbell.mobileconfig" download>Meetbell.mobileconfig</a>,
-            a sample configuration profile for <code>com.meetbell.app</code>. Change its two identifiers and your
-            organization's name before you upload it.</li>
+            <code>&#37;SystemRoot&#37;\PolicyDefinitions</code> (or your Central Store) and the second to its <code>en-US</code>
+            folder; the policies are under Computer Configuration › Administrative Templates › Meetbell. Meetbell reads
+            <code>HKLM\SOFTWARE\Policies\Meetbell</code> when it starts and when its Settings window opens.</li>
+          <li><strong>Mac (Jamf, Intune, Kandji, Mosyle, Workspace ONE):</strong> <a href="policy/mac/Meetbell.mobileconfig" download>Meetbell.mobileconfig</a>,
+            a sample configuration profile for <code>com.meetbell.app</code> with every policy. Change its two
+            identifiers and your organisation's name before you upload it. Key names are case-sensitive.</li>
         </ul>
-        <p>Meetbell only reads these settings and never writes to them. Settings an organization sets show "Set by your organization".</p>
+        <div class="table">
+          <table>
+            <thead><tr><th>Policy</th><th>What it sets</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-th="Policy"><code>MicrosoftClientId</code></th><td data-th="What it sets">Microsoft sign-in uses your own app registration instead of Meetbell's</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>MicrosoftTenant</code></th><td data-th="What it sets">Microsoft sign-in only for your organisation (a tenant ID, one of your domains, or <code>organizations</code>)</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>Sources</code></th><td data-th="What it sets">Which ways to connect a calendar are offered: <code>microsoft</code>, <code>outlook</code>, <code>google</code>, <code>icloud</code>, <code>caldav</code>, <code>link</code>, <code>mac</code></td></tr>
+              <tr><th scope="row" data-th="Policy"><code>HideFromScreenShare</code></th><td data-th="What it sets">The planes in screen shares: <code>auto</code> (hidden during calls and presentations), <code>always</code>, <code>private</code> (the plane shows, its card names no meeting) or <code>never</code>. On a Mac, to keep meeting titles out of every share, use <code>private</code></td></tr>
+              <tr><th scope="row" data-th="Policy"><code>NeverMiss</code></th><td data-th="What it sets">Never-miss mode, which dims the screen for a meeting's last call: <code>off</code>, <code>vip</code> or <code>all</code> (1.2.0 and later)</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>Widget</code></th><td data-th="What it sets">The desktop widget on or off</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>Weather</code></th><td data-th="What it sets">The widget's weather on or off (off: no weather requests)</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>CheckUpdates</code></th><td data-th="What it sets">The daily version check of copies downloaded from the website (store copies never check)</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>StartWithWindows</code></th><td data-th="What it sets">Start at login on or off (on a Mac, only for copies not from the Mac App Store)</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>FeedbackLink</code></th><td data-th="What it sets">The landing report's "Tell me what to improve" link shown or hidden</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>MeetingSites</code></th><td data-th="What it sets">Your own meeting servers (up to 50 host names), whose links get the card's Join button</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>SiteLinks</code></th><td data-th="What it sets">The card's "Open link" for a meeting whose room is a link to a site Meetbell doesn't know</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>CallIgnore</code></th><td data-th="What it sets">Apps whose microphone or camera is never a call, such as a dictation tool or a virtual camera (up to 20; 1.1.4 and later)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A value Meetbell can't use is ignored. When you remove a policy, the person's own choice comes back.</p>
 
         <h2>Contact</h2>
         <p>Abhishek Johri, <a href="mailto:elyxaj@gmail.com">elyxaj@gmail.com</a></p>

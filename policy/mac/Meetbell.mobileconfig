@@ -71,6 +71,11 @@
       <key>HideFromScreenShare</key>
       <string>private</string>
 
+      <!-- NeverMiss (string, 1.2.0 and later): which meetings' last reminder dims the screen with one big card. off,
+           vip or all. (A Mac can't see a presentation: users choose "I'm presenting" in the menu bar first.) -->
+      <key>NeverMiss</key>
+      <string>off</string>
+
       <!-- Widget (boolean): the desktop widget. true = on and cannot be hidden, false = off. -->
       <key>Widget</key>
       <true/>
@@ -92,6 +97,22 @@
       <!-- FeedbackLink (boolean): the landing report's "Tell me what to improve" e-mail link. false = hidden. -->
       <key>FeedbackLink</key>
       <false/>
+
+      <!-- MeetingSites (string, comma-separated): your organization's own meeting sites (a self-hosted Jitsi or
+           BigBlueButton server): a link to one of them gets the card's Join button. Host names only, up to 50. -->
+      <key>MeetingSites</key>
+      <string>meet.contoso.com</string>
+
+      <!-- SiteLinks (boolean): the card's "Open link" for a meeting room that is a link to a site Meetbell doesn't
+           know. false = never offered (and sites added from a card no longer count). -->
+      <key>SiteLinks</key>
+      <false/>
+
+      <!-- CallIgnore (string, comma-separated): apps whose microphone is never a call, by bundle id as Settings,
+           Reminders shows them (a dictation or recorder app, a noise filter), up to 20. Needs Meetbell 1.1.4 and
+           its calls check on this Mac. -->
+      <key>CallIgnore</key>
+      <string>com.example.recorder</string>
     </dict>
   </array>
 </dict>

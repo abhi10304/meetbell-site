@@ -56,18 +56,18 @@
               </tr>
               <tr>
                 <td data-th="What">Your account's name and e-mail address (only if you sign in with Microsoft or Google)</td>
-                <td data-th="Why">To show which account is connected, put your first name on the boarding pass, and recognise meetings you declined</td>
+                <td data-th="Why">To show which account is connected, put your first name on the boarding pass, and recognize meetings you declined</td>
                 <td data-th="Where it goes">Stored on your computer, encrypted with the sign-in. Never sent anywhere.</td>
               </tr>
               <tr>
                 <td data-th="What">The e-mail address you sign in with (only when you press a sign-in button)</td>
                 <td data-th="Why">So Microsoft's or Google's sign-in page opens on that account, in your language, without asking you for it again</td>
-                <td data-th="Where it goes">Sent only to Microsoft or Google, as part of the sign-in page that opens in your browser: the address you typed or picked (login_hint); for a Microsoft work account also your organisation's tenant ID when Meetbell knows it (domain_hint); and Meetbell's language (ui_locales for Microsoft, hl for Google). Nothing is sent before you press the button.</td>
+                <td data-th="Where it goes">Sent only to Microsoft or Google, as part of the sign-in page that opens in your browser: the address you typed or picked (login_hint); for a Microsoft work account also your organization's tenant ID when Meetbell knows it (domain_hint); and Meetbell's language (ui_locales for Microsoft, hl for Google). Nothing is sent before you press the button.</td>
               </tr>
               <tr>
                 <td data-th="What">The domain of the e-mail address you type to connect a calendar (only after you press Continue)</td>
                 <td data-th="Why">To find out which service holds your calendar (Microsoft 365, Google Workspace, iCloud, Zoho, a CalDAV server…), so you don't have to know</td>
-                <td data-th="Where it goes">For Gmail, Outlook.com, iCloud, Yahoo, Fastmail, Zoho, GMX, WEB.DE and Proton addresses, nothing: Meetbell knows them. For any other address, only its domain (the part after the @), never the address itself: Microsoft's public sign-in service (login.microsoftonline.com) is asked whether it is a Microsoft 365 organisation, and your DNS resolver (usually your internet provider's or your company's) for the domain's mail servers (an MX lookup). If neither tells, your DNS resolver is asked for the domain's calendar server (<code>_caldavs._tcp.&lt;domain&gt;</code>), and <code>https://&lt;domain&gt;/.well-known/caldav</code> is asked, without any user name or password, whether it has one.</td>
+                <td data-th="Where it goes">For Gmail, Outlook.com, iCloud, Yahoo, Fastmail, Zoho, GMX, WEB.DE and Proton addresses, nothing: Meetbell knows them. For any other address, only its domain (the part after the @), never the address itself: Microsoft's public sign-in service (login.microsoftonline.com) is asked whether it is a Microsoft 365 organization, and your DNS resolver (usually your internet provider's or your company's) for the domain's mail servers (an MX lookup). If neither tells, your DNS resolver is asked for the domain's calendar server (<code>_caldavs._tcp.&lt;domain&gt;</code>), and <code>https://&lt;domain&gt;/.well-known/caldav</code> is asked, without any user name or password, whether it has one.</td>
               </tr>
               <tr>
                 <td data-th="What">The accounts already set up on this computer (Windows): the work or school account Windows or Office is signed in with, the Microsoft account Windows uses, and classic Outlook's accounts</td>
@@ -96,8 +96,8 @@
               </tr>
               <tr>
                 <td data-th="What">Your work e-mail domain (only if you use "Ask IT" or the admin-approval link in the Calendars window)</td>
-                <td data-th="Why">To find your organisation's Microsoft tenant, so the approval link goes to the right place</td>
-                <td data-th="Where it goes">Sent to Microsoft's public sign-in service (login.microsoftonline.com), which answers with the organisation's ID. Nothing else is sent.</td>
+                <td data-th="Why">To find your organization's Microsoft tenant, so the approval link goes to the right place</td>
+                <td data-th="Where it goes">Sent to Microsoft's public sign-in service (login.microsoftonline.com), which answers with the organization's ID. Nothing else is sent.</td>
               </tr>
               <tr>
                 <td data-th="What">What's on your clipboard (only in the Calendars window)</td>
@@ -135,8 +135,8 @@
                 <td data-th="Where it goes">Spoken on your computer, only with a voice that runs on it: a voice that would send the words to an online service is never used. Nothing is sent or recorded.</td>
               </tr>
               <tr>
-                <td data-th="What">Settings your organisation chose for Meetbell (only if your IT department sets any)</td>
-                <td data-th="Why">To follow them: a setting your organisation set shows "Set by your organization" in Settings</td>
+                <td data-th="What">Settings your organization chose for Meetbell (only if your IT department sets any)</td>
+                <td data-th="Why">To follow them: a setting your organization set shows "Set by your organization" in Settings</td>
                 <td data-th="Where it goes">Read on your computer: on Windows from <code>HKLM\SOFTWARE\Policies\Meetbell</code> in the registry, without changing it, when Meetbell starts and when Settings opens; on a Mac from the app's managed preferences (a configuration profile). The last ones read are kept in the app's folder. Nothing is sent.</td>
               </tr>
               <tr>

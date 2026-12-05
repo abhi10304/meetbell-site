@@ -21,10 +21,10 @@
         <p class="muted"><em>Last updated: 3 December 2026</em></p>
 
         <p>
-          Someone at your organisation asked to use <strong>Meetbell</strong>, a free desktop app for Windows and Mac (Microsoft Store and Mac App
+          Someone at your organization asked to use <strong>Meetbell</strong>, a free desktop app for Windows and Mac (Microsoft Store and Mac App
           Store) that flies a small animated reminder across the screen before each meeting,
           with a button to join it. To read their calendar it signs in with Microsoft, and your tenant asks an
-          administrator to approve that once. One approval covers everyone in your organisation.
+          administrator to approve that once. One approval covers everyone in your organization.
         </p>
 
         <h2>What it asks for</h2>
@@ -117,14 +117,14 @@
             <code>HKLM\SOFTWARE\Policies\Meetbell</code> when it starts and when its Settings window opens.</li>
           <li><strong>Mac (Jamf, Intune, Kandji, Mosyle, Workspace ONE):</strong> <a href="policy/mac/Meetbell.mobileconfig" download>Meetbell.mobileconfig</a>,
             a sample configuration profile for <code>com.meetbell.app</code> with every policy. Change its two
-            identifiers and your organisation's name before you upload it. Key names are case-sensitive.</li>
+            identifiers and your organization's name before you upload it. Key names are case-sensitive.</li>
         </ul>
         <div class="table">
           <table>
             <thead><tr><th>Policy</th><th>What it sets</th></tr></thead>
             <tbody>
               <tr><th scope="row" data-th="Policy"><code>MicrosoftClientId</code></th><td data-th="What it sets">Microsoft sign-in uses your own app registration instead of Meetbell's: delegated <code>Calendars.Read</code> with <code>openid</code>, <code>profile</code>, <code>email</code> and <code>offline_access</code>; platform "Mobile and desktop applications", redirect URI <code>http://localhost</code></td></tr>
-              <tr><th scope="row" data-th="Policy"><code>MicrosoftTenant</code></th><td data-th="What it sets">Microsoft sign-in only for your organisation (a tenant ID, one of your domains, or <code>organizations</code>)</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>MicrosoftTenant</code></th><td data-th="What it sets">Microsoft sign-in only for your organization (a tenant ID, one of your domains, or <code>organizations</code>)</td></tr>
               <tr><th scope="row" data-th="Policy"><code>Sources</code></th><td data-th="What it sets">Which ways to connect a calendar are offered: <code>microsoft</code>, <code>outlook</code>, <code>google</code>, <code>icloud</code>, <code>caldav</code>, <code>link</code>, <code>mac</code></td></tr>
               <tr><th scope="row" data-th="Policy"><code>HideFromScreenShare</code></th><td data-th="What it sets">The planes in screen shares: <code>auto</code> (hidden during calls and presentations), <code>always</code>, <code>private</code> (the plane shows, its card names no meeting) or <code>never</code>. On a Mac, to keep meeting titles out of every share, use <code>private</code></td></tr>
               <tr><th scope="row" data-th="Policy"><code>NeverMiss</code></th><td data-th="What it sets">Never-miss mode, which dims the screen for a meeting's last call: <code>off</code>, <code>vip</code> or <code>all</code> (1.2.0 and later)</td></tr>

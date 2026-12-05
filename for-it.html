@@ -95,6 +95,14 @@
           links in it, so it's offered only behind "Other ways", with a note to check with you first.
         </p>
 
+        <h2 id="deploy">Deploy it</h2>
+        <p>
+          Intune: Apps › Windows › Add › <strong>Microsoft Store app (new)</strong>, search "Meetbell" (product ID
+          <code>9P13SJFZP6DD</code>). Or with winget: <code>winget install 9P13SJFZP6DD -s msstore</code>. The Microsoft Store keeps it up to date.
+          Meetbell needs no administrator rights, opens no network ports (sign-in uses a loopback address on the PC for
+          the moment of sign-in only) and installs no service or driver.
+        </p>
+
         <h2 id="policy">Policy templates</h2>
         <p>
           From Meetbell 1.1.3 you can set its defaults for everyone. Meetbell only reads these settings and never writes
@@ -115,7 +123,7 @@
           <table>
             <thead><tr><th>Policy</th><th>What it sets</th></tr></thead>
             <tbody>
-              <tr><th scope="row" data-th="Policy"><code>MicrosoftClientId</code></th><td data-th="What it sets">Microsoft sign-in uses your own app registration instead of Meetbell's</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>MicrosoftClientId</code></th><td data-th="What it sets">Microsoft sign-in uses your own app registration instead of Meetbell's: delegated <code>Calendars.Read</code> with <code>openid</code>, <code>profile</code>, <code>email</code> and <code>offline_access</code>; platform "Mobile and desktop applications", redirect URI <code>http://localhost</code></td></tr>
               <tr><th scope="row" data-th="Policy"><code>MicrosoftTenant</code></th><td data-th="What it sets">Microsoft sign-in only for your organisation (a tenant ID, one of your domains, or <code>organizations</code>)</td></tr>
               <tr><th scope="row" data-th="Policy"><code>Sources</code></th><td data-th="What it sets">Which ways to connect a calendar are offered: <code>microsoft</code>, <code>outlook</code>, <code>google</code>, <code>icloud</code>, <code>caldav</code>, <code>link</code>, <code>mac</code></td></tr>
               <tr><th scope="row" data-th="Policy"><code>HideFromScreenShare</code></th><td data-th="What it sets">The planes in screen shares: <code>auto</code> (hidden during calls and presentations), <code>always</code>, <code>private</code> (the plane shows, its card names no meeting) or <code>never</code>. On a Mac, to keep meeting titles out of every share, use <code>private</code></td></tr>

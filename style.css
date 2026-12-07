@@ -90,6 +90,12 @@ h1 {
   color: var(--muted);
   font-size: 20px;
 }
+/* on a phone the lead is six lines: they read from their start, not centered (SL-17) */
+@media (max-width: 599px) {
+  .hero .lead {
+    text-align: start;
+  }
+}
 .pill {
   display: inline-block;
   margin-top: 28px;

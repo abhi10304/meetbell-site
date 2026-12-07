@@ -90,10 +90,14 @@ h1 {
   color: var(--muted);
   font-size: 20px;
 }
-/* on a phone the lead is six lines: they read from their start, not centered (SL-17) */
+/* on a phone the whole hero reads from its start, one alignment for the icon, the heading, the lead (six lines), the
+   button and the small lines: only the lead read from its start beside the rest centered (SL-17, SL-26) */
 @media (max-width: 599px) {
-  .hero .lead {
+  .hero {
     text-align: start;
+  }
+  .hero .icon {
+    margin-inline: 0;
   }
 }
 .pill {

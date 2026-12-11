@@ -29,7 +29,7 @@
 
       <main class="doc">
         <h1>Privacy policy</h1>
-        <p class="muted"><em>Last updated: 9 December 2026</em></p>
+        <p class="muted"><em>Last updated: 11 December 2026</em></p>
         <p>Meetbell is a desktop app that reminds you of your meetings. It is built so that <strong>nothing about you leaves your computer except what is needed to show your calendar and the weather</strong>, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.</p>
 
         <h2>What the app reads, and where it goes</h2>
@@ -178,7 +178,7 @@
           <li><strong>Encrypted at rest.</strong> Sign-in tokens and app passwords are stored encrypted with your operating system's key store: Windows Data Protection (DPAPI), tied to your Windows account, or the macOS Keychain. They are never saved unencrypted: if that encryption isn't available, Meetbell doesn't save them. Calendar links are encrypted the same way wherever the key store is available.</li>
           <li><strong>Least access.</strong> Meetbell asks Google only for your name and e-mail address and for read-only access to your calendar events and list of calendars (<code>calendar.events.readonly</code> and <code>calendar.calendarlist.readonly</code>), and Microsoft only for read-only calendar access (<code>Calendars.Read</code>). It can't change, send or delete anything. If you untick calendar access on Google's consent page, Meetbell gives the sign-in back to Google at once.</li>
           <li><strong>Secure sign-in.</strong> You sign in on Google's or Microsoft's own page in your browser (OAuth 2.0 with PKCE), so Meetbell never sees your Google or Microsoft password.</li>
-          <li><strong>Kept briefly, on your computer only.</strong> Meeting details are kept only in the app's folder in your own user profile, protected by your operating system's account permissions: the last meetings read from each calendar for 24 hours at most, today's meeting titles until the next day, and a series you mute keeps its title until you unmute it. Disconnecting a calendar deletes its tokens or app password, revokes the tokens where the provider supports it, and removes its meetings from the cache.</li>
+          <li><strong>Kept briefly, on your computer only.</strong> Meeting details are kept only in the app's folder in your own user profile, protected by your operating system's account permissions: the last meetings read from each calendar for 24 hours at most (those read from the new Outlook's window: up to 14 days), today's meeting titles until the next day, and a series you mute keeps its title until you unmute it. Disconnecting a calendar deletes its tokens or app password, revokes the tokens where the provider supports it, and removes its meetings from the cache.</li>
           <li><strong>An isolated app.</strong> Meetbell's windows run in Chromium's sandbox with a strict content security policy. They show only Meetbell's own pages and can't send anything to the internet themselves.</li>
           <li><strong>Nothing sensitive in logs.</strong> Calendar links, e-mail addresses, tokens and passwords are removed before anything is written to the app's log, and meeting titles are never written. Nothing is uploaded.</li>
           <li><strong>No human access.</strong> No person, including the developer, reads your Google user data. It is never sold, shared, or used for advertising or to train AI models.</li>

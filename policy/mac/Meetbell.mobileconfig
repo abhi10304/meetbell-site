@@ -57,7 +57,7 @@
       <string>contoso.com</string>
 
       <!-- Sources (string, comma-separated, or an array of strings): the ways in the Calendars window offers; the
-           others are hidden and refused. One or more of: mac, microsoft, google, icloud, outlook, caldav, link.
+           others are hidden and refused. One or more of: mac, microsoft, google, icloud, outlook, caldav, link (newoutlook: Windows only).
            Calendars connected before stay connected. -->
       <key>Sources</key>
       <array>

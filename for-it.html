@@ -18,7 +18,7 @@
 
       <main class="doc">
         <h1>Meetbell for IT administrators</h1>
-        <p class="muted"><em>Last updated: 3 December 2026</em></p>
+        <p class="muted"><em>Last updated: 11 December 2026</em></p>
 
         <p>
           Someone at your organization asked to use <strong>Meetbell</strong>, a free desktop app for Windows and Mac (Microsoft Store and Mac App
@@ -88,9 +88,11 @@
           to you; it never tries to work around a policy.
         </p>
 
-        <h2>Without approval</h2>
+        <h2>Classic Outlook on the PC</h2>
         <p>
-          On Windows, Meetbell can read classic Outlook on the same PC with no sign-in. For work calendars it doesn't
+          On Windows, Meetbell can read classic Outlook on the same PC through Outlook itself: no Microsoft sign-in is
+          involved, so no consent is asked. To switch that off for everyone, set the Sources policy without
+          <code>outlook</code>. For work calendars it doesn't
           suggest publishing a calendar link: a published link is an address anyone can open, with the meetings' join
           links in it, so it's offered only behind "Other ways", with a note to check with you first.
         </p>
@@ -102,6 +104,30 @@
           Meetbell needs no administrator rights, opens no network ports (sign-in uses a loopback address on the PC for
           the moment of sign-in only) and installs no service or driver.
         </p>
+
+        <h2 id="runs">What it runs on the PC</h2>
+        <p>
+          <code>reg.exe query</code>, read-only (Outlook's set-up, the work account, do not disturb, these policies). One
+          hidden Windows PowerShell child process (<code>powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command -</code>,
+          its script on stdin; no <code>-EncodedCommand</code>, no <code>-ExecutionPolicy Bypass</code>, nothing written to
+          disk) for classic Outlook, the full-screen check and, only if the user turns it on, reading the new Outlook's
+          window through UI Automation. Under Constrained Language Mode (WDAC, AppLocker) it doesn't run, and Meetbell says
+          so. No service, no driver, no administrator rights.
+        </p>
+
+        <h2 id="hosts">What it connects to</h2>
+        <div class="table">
+          <table>
+            <thead><tr><th>Host</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-th="Host"><code>login.microsoftonline.com</code>, <code>graph.microsoft.com</code></th><td data-th="When">Microsoft sign-in and calendar</td></tr>
+              <tr><th scope="row" data-th="Host"><code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code></th><td data-th="When">Only with Google sign-in</td></tr>
+              <tr><th scope="row" data-th="Host">The calendar's own server</th><td data-th="When">iCloud, another CalDAV service, a calendar link</td></tr>
+              <tr><th scope="row" data-th="Host"><code>api.open-meteo.com</code>, <code>geocoding-api.open-meteo.com</code>, <code>air-quality-api.open-meteo.com</code></th><td data-th="When">Only with the weather on (policy <code>Weather</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Nothing else: no analytics, no crash upload.</p>
 
         <h2 id="policy">Policy templates</h2>
         <p>

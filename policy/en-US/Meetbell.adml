@@ -6,6 +6,8 @@
     <stringTable>
       <string id="Meetbell">Meetbell</string>
       <string id="SUPPORTED_Meetbell_1_1_3">Meetbell 1.1.3 and later (Windows)</string>
+      <string id="SUPPORTED_Meetbell_1_1_4">Meetbell 1.1.4 and later (Windows)</string>
+      <string id="SUPPORTED_Meetbell_1_2_0">Meetbell 1.2.0 and later (Windows)</string>
       <string id="MicrosoftClientId">Microsoft sign-in: your organization's app registration</string>
       <string id="MicrosoftClientId_Help">Signs people in to Microsoft 365 with your organization's own Microsoft Entra app registration instead of Meetbell's.
 
@@ -27,6 +29,7 @@ Disabled or Not configured: work, school and personal Microsoft accounts.</strin
 
 microsoft: Microsoft 365 or Outlook.com sign-in
 outlook: classic Outlook on this PC (read through Outlook itself)
+newoutlook: the new Outlook on this PC, read from the meeting text its open window gives screen readers (off until a user turns it on; nothing leaves the PC)
 google: Google sign-in
 icloud: iCloud with an app password
 caldav: other CalDAV calendars (Fastmail, Yahoo, Zoho, Nextcloud...)
@@ -35,7 +38,7 @@ mac: the Mac's own calendars (Mac only)
 
 For example: microsoft, outlook
 
-Enabled: the others are hidden, and Meetbell refuses to add them. Calendars a user connected before stay connected (remove them from Meetbell's Calendars window if needed).
+Enabled: the others are hidden, and Meetbell refuses to add them. Calendars a user connected before stay connected (remove them from Meetbell's Calendars window if needed), except newoutlook, which stops being read.
 Disabled or Not configured: every way in.
 
 A list with no known way in is ignored.</string>

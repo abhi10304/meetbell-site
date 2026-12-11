@@ -109,7 +109,7 @@
 
         <h2 id="runs">What it runs on the PC</h2>
         <p>
-          <code>reg.exe query</code>, read-only (Outlook's set-up, the work account, do not disturb, these policies). One
+          <code>reg.exe query</code>, read-only, by its full path (Outlook's set-up, the work account, do not disturb, these policies, which apps hold the microphone or camera for the call check, the browsers registered for "Open web meetings in", whether Windows will start Meetbell at login, and, only when the user presses Check my setup, the notification-area icon and Meetbell's notification switch). One
           hidden Windows PowerShell child process (<code>powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command -</code>,
           its script on stdin; no <code>-EncodedCommand</code>, no <code>-ExecutionPolicy Bypass</code>, nothing written to
           disk) for classic Outlook, the full-screen check and, only if the user turns it on, reading the new Outlook's
@@ -124,6 +124,8 @@
             <tbody>
               <tr><th scope="row" data-th="Host"><code>login.microsoftonline.com</code>, <code>graph.microsoft.com</code></th><td data-th="When">Microsoft sign-in and calendar</td></tr>
               <tr><th scope="row" data-th="Host"><code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code></th><td data-th="When">Only with Google sign-in</td></tr>
+              <tr><th scope="row" data-th="Host"><code>abhi10304.github.io</code></th><td data-th="When">Once a day, the version check of the installer's and the portable exe's copies (policy <code>CheckUpdates</code>); the privacy policy page when the user opens it</td></tr>
+              <tr><th scope="row" data-th="Host">The domain of an e-mail address the user types (never the address)</th><td data-th="When">Microsoft's public OpenID configuration, DNS, and that domain's own <code>/.well-known/caldav</code>; only for an address that isn't Gmail, Outlook.com, iCloud or another big service</td></tr>
               <tr><th scope="row" data-th="Host">The calendar's own server</th><td data-th="When">iCloud, another CalDAV service, a calendar link</td></tr>
               <tr><th scope="row" data-th="Host"><code>api.open-meteo.com</code>, <code>geocoding-api.open-meteo.com</code>, <code>air-quality-api.open-meteo.com</code></th><td data-th="When">Only with the weather on (policy <code>Weather</code>)</td></tr>
             </tbody>
@@ -158,7 +160,7 @@
               <tr><th scope="row" data-th="Policy"><code>NeverMiss</code></th><td data-th="What it sets">Never-miss mode, which dims the screen for a meeting's last call: <code>off</code>, <code>vip</code> or <code>all</code> (1.2.0 and later)</td></tr>
               <tr><th scope="row" data-th="Policy"><code>Widget</code></th><td data-th="What it sets">The desktop widget on or off</td></tr>
               <tr><th scope="row" data-th="Policy"><code>Weather</code></th><td data-th="What it sets">The widget's weather on or off (off: no weather requests)</td></tr>
-              <tr><th scope="row" data-th="Policy"><code>CheckUpdates</code></th><td data-th="What it sets">The daily version check of copies downloaded from the website (store copies never check)</td></tr>
+              <tr><th scope="row" data-th="Policy"><code>CheckUpdates</code></th><td data-th="What it sets">The daily version check of copies installed from the installer or the portable exe, given on request (store copies never check)</td></tr>
               <tr><th scope="row" data-th="Policy"><code>StartWithWindows</code></th><td data-th="What it sets">Start at login on or off (on a Mac, only for copies not from the Mac App Store)</td></tr>
               <tr><th scope="row" data-th="Policy"><code>FeedbackLink</code></th><td data-th="What it sets">The landing report's "Tell me what to improve" link shown or hidden</td></tr>
               <tr><th scope="row" data-th="Policy"><code>MeetingSites</code></th><td data-th="What it sets">Your own meeting servers (up to 50 host names), whose links get the card's Join button</td></tr>

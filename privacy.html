@@ -29,7 +29,7 @@
 
       <main class="doc">
         <h1>Privacy policy</h1>
-        <p class="muted"><em>Last updated: 11 December 2026</em></p>
+        <p class="muted"><em>Last updated: 12 December 2026</em></p>
         <p>Meetbell is a desktop app that reminds you of your meetings. It is built so that <strong>nothing about you leaves your computer except what is needed to show your calendar and the weather</strong>, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.</p>
 
         <h2>What the app reads, and where it goes</h2>
@@ -150,8 +150,8 @@
                 <td data-th="Where it goes">Stored on your computer in the app's folder. Today's meeting log keeps the meetings' titles until the next day: once Meetbell runs on a later day, only that day's counts are kept, and the summary keeps the counts of up to 400 days. A muted series keeps its title until you unmute it. Never sent anywhere. The flight-log picture is made on your computer and leaves it only if you copy, save or post it yourself.</td>
               </tr>
               <tr>
-                <td data-th="What">A request for the latest version number (only in the versions downloaded from Meetbell's website, not the Microsoft Store or Mac App Store ones)</td>
-                <td data-th="Why">To tell you when a new version is out: the stores update their copies, but a downloaded copy doesn't update itself</td>
+                <td data-th="What">A request for the latest version number (only in copies installed from the installer or the portable exe, given on request; never the Microsoft Store or Mac App Store ones)</td>
+                <td data-th="Why">To tell you when a new version is out: the stores update their copies, but an installer or portable copy doesn't update itself</td>
                 <td data-th="Where it goes">Once a day, <code>https://abhi10304.github.io/meetbell-site/version.json</code> is asked, with no cookies and nothing about you or your computer: no ID, no settings, no app or system version. The answer is a version number, a link and sometimes one line about what's new. The website has no analytics; like any website, its host, GitHub, sees your internet (IP) address. Turn it off in Settings › General.</td>
               </tr>
               <tr>
@@ -196,7 +196,7 @@
         <ul>
           <li>Disconnect a calendar from the app's Calendars window; its tokens or app password are deleted (and the tokens revoked where the provider supports it), and its meetings leave <code>cache.json</code>.</li>
           <li>Turn the weather off, or remove your city, in Settings › General.</li>
-          <li>Turn the version check off in Settings › General (in the versions downloaded from the website).</li>
+          <li>Turn the version check off in Settings › General (in copies installed from the installer or the portable exe).</li>
           <li>Uninstalling Meetbell from the Microsoft Store removes everything it stored. The Windows installer removes your sign-ins, calendar links and <code>cache.json</code>; your settings, miles, reminders, today's meeting log and muted series stay in <code>&#37;APPDATA&#37;\Meetbell</code> for a reinstall, and you can delete that folder (the portable version removes nothing). On a Mac, remove your calendars in Meetbell before deleting the app; what remains is in <code>~/Library/Containers/com.meetbell.app</code>, plus the app's “Meetbell Safe Storage” key in Keychain Access.</li>
         </ul>
 

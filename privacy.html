@@ -47,7 +47,7 @@
               <tr>
                 <td data-th="What">The last meetings read from each calendar (title, time, meeting link, location, organizer and attendees, your answer and the calendar's reminder times; not the invitation text)</td>
                 <td data-th="Why">So reminders still come right after the computer starts, while you're offline, or while a calendar can't be reached</td>
-                <td data-th="Where it goes">Kept on your computer in <code>cache.json</code> in the app's folder, for 24 hours at most (what was read from the new Outlook’s window: 14 days, below); a calendar you remove is taken out of it. Never sent anywhere.</td>
+                <td data-th="Where it goes">Kept on your computer in <code>cache.json</code> in the app's folder, and its backup copy, cache.json.bak, beside it (same contents), for 24 hours at most (what was read from the new Outlook’s window: 14 days, below); a calendar you remove is taken out of it. Never sent anywhere.</td>
               </tr>
               <tr>
                 <td data-th="What">Sign-in tokens for Microsoft or Google (only if you connect those)</td>
@@ -197,7 +197,7 @@
           <li>Disconnect a calendar from the app's Calendars window; its tokens or app password are deleted (and the tokens revoked where the provider supports it), and its meetings leave <code>cache.json</code>.</li>
           <li>Turn the weather off, or remove your city, in Settings › General.</li>
           <li>Turn the version check off in Settings › General (in copies installed from the installer or the portable exe).</li>
-          <li>Uninstalling Meetbell from the Microsoft Store removes everything it stored. The Windows installer removes your sign-ins, calendar links and <code>cache.json</code>; your settings, miles, reminders, today's meeting log and muted series stay in <code>&#37;APPDATA&#37;\Meetbell</code> for a reinstall, and you can delete that folder (the portable version removes nothing). On a Mac, remove your calendars in Meetbell before deleting the app; what remains is in <code>~/Library/Containers/com.meetbell.app</code>, plus the app's “Meetbell Safe Storage” key in Keychain Access.</li>
+          <li>Uninstalling Meetbell from the Microsoft Store removes everything it stored. The Windows installer removes your sign-ins, calendar links and <code>cache.json</code> with its backup copy, <code>cache.json.bak</code>; your settings, miles, reminders, today's meeting log and muted series stay in <code>&#37;APPDATA&#37;\Meetbell</code> for a reinstall, and you can delete that folder (the portable version removes nothing). On a Mac, remove your calendars in Meetbell before deleting the app; what remains is in <code>~/Library/Containers/com.meetbell.app</code>, plus the app's “Meetbell Safe Storage” key in Keychain Access.</li>
         </ul>
 
         <h2 id="website">This website</h2>

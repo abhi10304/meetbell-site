@@ -1,0 +1,9 @@
+Meetbell
+Copyright (c) 2026 Abhishek Johri. All rights reserved.
+
+Meetbell may be installed and used free of charge. Its code, artwork, sounds and name may not be copied, modified,
+redistributed or reused, in whole or in part, without the written permission of the copyright holder.
+
+Third-party parts keep their own licences: Settings > General > About > Licences lists each one with its text.
+
+The software is provided "as is", without warranty of any kind.

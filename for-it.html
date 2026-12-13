@@ -18,7 +18,7 @@
 
       <main class="doc">
         <h1>Meetbell for IT administrators</h1>
-        <p class="muted"><em>Last updated: 12 December 2026</em></p>
+        <p class="muted"><em>Last updated: 13 December 2026</em></p>
 
         <p>
           Someone at your organization asked to use <strong>Meetbell</strong>, a free desktop app for Windows and Mac (Microsoft Store and Mac App
@@ -104,12 +104,12 @@
           Intune: Apps › Windows › Add › <strong>Microsoft Store app (new)</strong>, search "Meetbell" (product ID
           <code>9P13SJFZP6DD</code>). Or with winget: <code>winget install 9P13SJFZP6DD -s msstore</code>. The Microsoft Store keeps it up to date.
           Meetbell needs no administrator rights, opens no network ports (sign-in uses a loopback address on the PC for
-          the moment of sign-in only) and installs no service or driver.
+          the moment of sign-in only) and installs no service or driver. A pen-test summary, the software bill of materials and SHA-256 sums of the installers are available on request.
         </p>
 
         <h2 id="runs">What it runs on the PC</h2>
         <p>
-          <code>reg.exe query</code>, read-only, by its full path (Outlook's set-up, the work account, do not disturb, these policies, which apps hold the microphone or camera for the call check, the browsers registered for "Open web meetings in", whether Windows will start Meetbell at login, and, only when the user presses Check my setup, the notification-area icon and Meetbell's notification switch). One
+          <code>reg.exe query</code>, read-only, by its full path (Outlook's set-up, the work account, do not disturb, these policies, which apps hold the microphone or camera for the call check, the browsers registered for "Open web meetings in", whether Windows will start Meetbell at login, the regional format (the date, time and week your country uses), and, only when the user presses Check my setup, the notification-area icon and Meetbell's notification switch). One
           hidden Windows PowerShell child process (<code>powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command -</code>,
           its script on stdin; no <code>-EncodedCommand</code>, no <code>-ExecutionPolicy Bypass</code>, nothing written to
           disk) for classic Outlook, the full-screen check and, only if the user turns it on, reading the new Outlook's

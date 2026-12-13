@@ -97,7 +97,27 @@
               <tr>
                 <td data-th="What">The meetings the new Outlook shows in its own window (Windows; only if you turn on “Read it from the new Outlook on this PC” in the Calendars window)</td>
                 <td data-th="Why">To fly reminders for a calendar you use in the new Outlook, the same way as for any other calendar</td>
-                <td data-th="Where it goes">Read on your computer, while the new Outlook is open, from the names it gives its buttons and menu items for screen readers (Windows UI Automation). Meetbell looks only at those names, and at the first word of the window’s own title (such as Calendar or Mail), to know which view it shows; the rest of the title is dropped at once. Every few minutes while the new Outlook runs, it also looks at whether one of its windows’ titles begins with Calendar (through Windows’ tasklist; nothing else of the title is kept), to read the Calendar when you open it. It keeps only the ones shaped like a meeting (a time and a date: the meeting’s title, time, place and organizer) and drops every other one at once, in memory: it never keeps, logs or sends mail, the reading pane or anything else in the window. No pictures or screenshots are taken. It never changes a Windows setting and never clicks or types in Outlook by itself (only when you press Open in Outlook, Open Outlook or Use Outlook does it start Outlook, press Outlook’s own Calendar button or open that meeting); an Outlook update can change what its window shows and stop this read: Meetbell says so when it can tell, and your other ways in keep working. “Open in Outlook” on a reminder asks the new Outlook to open that meeting. What was read is kept on your computer in <code>cache.json</code> for up to 14 days, so reminders still come while Outlook is closed. Nothing is sent anywhere. Turn it off in the Calendars window; an organization that manages its computers can turn it off for everyone.</td>
+                <td data-th="Where it goes">Read on your computer, while the new Outlook is open, from the names it gives its buttons and menu items for screen readers (Windows UI Automation). No pictures or screenshots are taken. Nothing is sent anywhere.</td>
+              </tr>
+              <tr>
+                <td data-th="What">The new Outlook’s window title (same read)</td>
+                <td data-th="Why">To know which view it shows, and when to read the Calendar</td>
+                <td data-th="Where it goes">Meetbell looks only at the first word of the window’s own title (such as Calendar or Mail); the rest of the title is dropped at once. Every few minutes while the new Outlook runs, it also looks at whether one of its windows’ titles begins with Calendar (through Windows’ tasklist; nothing else of the title is kept), to read the Calendar when you open it.</td>
+              </tr>
+              <tr>
+                <td data-th="What">Which of those items Meetbell keeps (same read)</td>
+                <td data-th="Why">To list only your meetings</td>
+                <td data-th="Where it goes">It keeps only the ones shaped like a meeting (a time and a date: the meeting’s title, time, place and organizer) and drops every other one at once, in memory: it never keeps, logs or sends mail, the reading pane or anything else in the window.</td>
+              </tr>
+              <tr>
+                <td data-th="What">Meetbell’s own actions in the new Outlook (same read)</td>
+                <td data-th="Why">To open a meeting when you ask</td>
+                <td data-th="Where it goes">It never changes a Windows setting and never clicks or types in Outlook by itself (only when you press Open in Outlook, Open Outlook or Use Outlook does it start Outlook, press Outlook’s own Calendar button or open that meeting). “Open in Outlook” on a reminder asks the new Outlook to open that meeting.</td>
+              </tr>
+              <tr>
+                <td data-th="What">The meetings kept from the new Outlook (same read)</td>
+                <td data-th="Why">So reminders still come while Outlook is closed</td>
+                <td data-th="Where it goes">Kept on your computer in <code>cache.json</code> for up to 14 days. Nothing is sent anywhere. Turn the read off in the Calendars window; an organization that manages its computers can turn it off for everyone. An Outlook update can change what its window shows and stop this read: Meetbell says so when it can tell, and your other ways in keep working.</td>
               </tr>
               <tr>
                 <td data-th="What">Your work e-mail domain (only if you use "Ask IT" or the admin-approval link in the Calendars window)</td>

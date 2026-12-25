@@ -76,6 +76,11 @@
       <key>NeverMiss</key>
       <string>off</string>
 
+      <!-- Plane3D (boolean, 1.2.0 and later): the reminder plane drawn in 3D. true = where the Mac is fast enough
+           (users can't turn it off), false = the plane's photographs. -->
+      <key>Plane3D</key>
+      <true/>
+
       <!-- Widget (boolean): the desktop widget. true = on and cannot be hidden, false = off. -->
       <key>Widget</key>
       <true/>

@@ -42,7 +42,7 @@ Enabled: the others are hidden, and Meetbell refuses to add them. Calendars a us
 Disabled or Not configured: every way in.
 
 A list with no known way in is ignored.</string>
-      <string id="HideFromScreenShare">Planes in screen shares</string>
+      <string id="HideFromScreenShare">Hide planes in screen shares</string>
       <string id="HideFromScreenShare_Help">Chooses what people watching a screen share see of Meetbell's reminder planes. Settings shows this choice as set by your organization.
 
 During calls and presentations: the planes are kept out of screen shares, recordings and screenshots while a call, a presentation or a full-screen app is on (the default).
@@ -58,6 +58,12 @@ Not configured: each user chooses (off by default).</string>
       <string id="NeverMiss_off">Off</string>
       <string id="NeverMiss_vip">VIP meetings</string>
       <string id="NeverMiss_all">Every meeting</string>
+      <string id="Plane3D">3D plane</string>
+      <string id="Plane3D_Help">The reminder plane drawn in 3D: it lands, opens its gate and hands the user the card. Meetbell 1.2.0 and later; earlier versions ignore it.
+
+Disabled: reminders use the plane's photographs.
+
+Enabled or Not configured: the 3D plane where the computer is fast enough (Meetbell measures it once and keeps the photographs where it is too slow). Enabled also keeps users from turning it off; Not configured leaves it to each user. Settings shows this choice as set by your organization.</string>
       <string id="HideFromScreenShare_auto">During calls and presentations</string>
       <string id="HideFromScreenShare_always">Always</string>
       <string id="HideFromScreenShare_private">Show the plane, hide the meeting</string>
@@ -135,7 +141,7 @@ Disabled or Not configured: the apps each user ignores.</string>
         <dropdownList refId="NeverMiss_Enum" noSort="true" defaultItem="0">Never miss a meeting:</dropdownList>
       </presentation>
       <presentation id="HideFromScreenShare">
-        <dropdownList refId="HideFromScreenShare_Enum" noSort="true" defaultItem="0">Screen shares:</dropdownList>
+        <dropdownList refId="HideFromScreenShare_Enum" noSort="true" defaultItem="0">Hide the planes:</dropdownList>
       </presentation>
       <presentation id="MeetingSites">
         <textBox refId="MeetingSites_Text">

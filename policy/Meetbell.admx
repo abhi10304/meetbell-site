@@ -91,6 +91,16 @@
         </enum>
       </elements>
     </policy>
+    <policy name="Plane3D" class="Machine" displayName="$(string.Plane3D)" explainText="$(string.Plane3D_Help)" key="SOFTWARE\Policies\Meetbell" valueName="Plane3D">
+      <parentCategory ref="Meetbell" />
+      <supportedOn ref="SUPPORTED_Meetbell_1_2_0" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
     <policy name="Widget" class="Machine" displayName="$(string.Widget)" explainText="$(string.Widget_Help)" key="SOFTWARE\Policies\Meetbell" valueName="Widget">
       <parentCategory ref="Meetbell" />
       <supportedOn ref="SUPPORTED_Meetbell_1_1_3" />
